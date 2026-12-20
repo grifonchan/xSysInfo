@@ -361,6 +361,7 @@ void enumerate_boards(void)
     debug("  boards: Enumeration complete, found %d boards\n", (LONG)board_list.count);
 }
 
+#ifndef XSYSINFO_FAMIOS /* classic interface */
 static void draw_board_field_clipped(WORD x, WORD y, const char *text,
                                      WORD max_x)
 {
@@ -567,3 +568,4 @@ void boards_view_handle_button(ButtonID id)
             break;
     }
 }
+#endif /* !XSYSINFO_FAMIOS */

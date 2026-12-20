@@ -19,7 +19,12 @@
  * Interrupts are masked for the read; vectors and SR are restored on
  * both paths. Intended for uncached hardware registers, not writes.
  */
+#ifdef __ELF__ /* FamiOS build: no leading underscore in C symbols */
+int berr_probe_byte(ULONG addr, UBYTE *out) __asm__("_berr_probe_byte");
+int berr_probe_long(ULONG addr, ULONG *out) __asm__("_berr_probe_long");
+#else
 int berr_probe_byte(ULONG addr, UBYTE *out);
 int berr_probe_long(ULONG addr, ULONG *out);
+#endif
 
 #endif /* BERR_TRAP_H */

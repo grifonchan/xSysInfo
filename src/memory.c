@@ -379,6 +379,7 @@ void format_memory_speed(const MemoryRegion *region, char *buffer,
 
 static void draw_memory_value(WORD y, const char *value);
 
+#ifndef XSYSINFO_FAMIOS /* classic interface */
 static void clear_memory_values(WORD first, WORD last)
 {
     SetAPen(app->rp, COLOR_PANEL_BG);
@@ -412,6 +413,8 @@ static void draw_memory_value(WORD y, const char *value)
     draw_text_clipped(MEMORY_VALUE_X, y, value,
                       MEMORY_VALUE_MAX_X - MEMORY_VALUE_X);
 }
+
+#endif /* !XSYSINFO_FAMIOS */
 
 /* Format one memory detail field into buffer (or return a region string
  * directly). Shared by the custom and MUI frontends; keep the order in sync
@@ -464,6 +467,7 @@ const char *format_memory_field(const MemoryRegion *region, MemoryField field,
     return buffer;
 }
 
+#ifndef XSYSINFO_FAMIOS /* classic interface */
 static void draw_memory_values(void)
 {
     char buffer[64];
@@ -615,3 +619,4 @@ void memory_view_handle_button(ButtonID id)
             break;
     }
 }
+#endif /* !XSYSINFO_FAMIOS */

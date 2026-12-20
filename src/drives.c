@@ -1651,6 +1651,7 @@ void format_drive_speed(const DriveInfo *drive, char *buffer,
 
 static void draw_drive_value(WORD y, const char *value);
 
+#ifndef XSYSINFO_FAMIOS /* classic interface */
 static void clear_drive_values(WORD first, WORD last)
 {
     SetAPen(app->rp, COLOR_PANEL_BG);
@@ -2025,3 +2026,4 @@ void drives_view_handle_button(ButtonID id)
             break;
     }
 }
+#endif /* !XSYSINFO_FAMIOS */

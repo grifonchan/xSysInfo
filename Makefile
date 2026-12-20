@@ -82,6 +82,7 @@ LIBS = -lamiga -lgcc
 # Source files
 SRCS = src/main.c \
        src/debug.c \
+       src/util.c \
        src/gui.c \
        src/format.c \
        src/font.c \
@@ -349,6 +350,7 @@ src/gui.o: src/gui.c src/bayer-16x16.c src/xsysinfo.h src/gui.h src/hardware.h s
 src/hardware.o: src/hardware.c src/xsysinfo.h src/hardware.h src/benchmark.h
 src/main.o src/font.o: src/font.h src/locale_str.h
 src/hardware.o src/rom.o: src/rom.h
+src/util.o: src/hardware.h
 src/hardware.o src/wdprobe.o: src/berr_trap.h
 src/ppc.o: src/hardware.h
 src/wdprobe.o: src/wdprobe.c src/wdprobe.h src/hardware.h src/locale_str.h
@@ -386,7 +388,7 @@ PCI_DB = $(PCI_BUILD_DIR)/pci.db
 # MD5 checksums for verification
 OPENPCI_MD5 = 2d0487dc2d9779d9ff7a17df898981f0
 MMULIB_MD5 = 26bea62b0004a984a911c73ea2051d1a
-MU_MANUAL_MD5 = 42dacdd237a495332992b595a7f7493c
+MU_MANUAL_MD5 = a0f689ec2f3ac3824764acc57411c3cb
 
 .PHONY: identify-all disk download-libs pci-db
 

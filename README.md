@@ -235,6 +235,11 @@ they behave like `SCREEN`, using the system's native PAL or NTSC mode.
 ![XSysInfo in windowed mode](docs/xsysinfo-windowed.png)
 
 
+## FamiOS version
+
+`famios/` builds xSysInfo with a FamiOS window instead of the classic and MUI
+interfaces. See [famios/PORTING.md](famios/PORTING.md).
+
 ## Dependencies
 
 `xSysInfo` uses the following third-party projects and data:

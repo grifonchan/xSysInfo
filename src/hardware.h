@@ -8,6 +8,8 @@
 #ifndef HARDWARE_H
 #define HARDWARE_H
 
+#include <stdint.h>
+
 #include "xsysinfo.h"
 #include "battmem.h"
 

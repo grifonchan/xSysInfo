@@ -34,6 +34,7 @@
 #define ASM_FPU_UNKNOWN 6
 
 
+#ifndef __ELF__
 ULONG GetCPUReg(void);
 ULONG SetCPUReg( ULONG value __asm("d0"));
 ULONG GetCacheBits(void);
@@ -49,5 +50,56 @@ UBYTE GetRamseyCtrl(void);
 ULONG RunRamseyProbe(void);
 void ProbeClockInterrupt(void);
 double DoFlops( ULONG loops __asm("d0"), ULONG fpuType __asm("d1"));
+#else
+/*
+ * The FamiOS build uses an ELF compiler, which has neither the leading
+ * underscore of cpu.S's symbols nor register parameters. Name the symbols
+ * and load the registers explicitly; the routines themselves are the same.
+ */
+ULONG GetCPUReg(void) __asm__("_GetCPUReg");
+ULONG GetCacheBits(void) __asm__("_GetCacheBits");
+ULONG GetCPU060(void) __asm__("_GetCPU060");
+ULONG GetVBR(void) __asm__("_GetVBR");
+ULONG GetSSP(void) __asm__("_GetSSP");
+UBYTE GetRamseyRev(void) __asm__("_GetRamseyRev");
+UBYTE GetRamseyCtrl(void) __asm__("_GetRamseyCtrl");
+ULONG RunRamseyProbe(void) __asm__("_RunRamseyProbe");
+void ProbeClockInterrupt(void) __asm__("_ProbeClockInterrupt");
+/* Called from cpu.S. */
+ULONG sample_ramsey_refreshes(void) __asm__("_sample_ramsey_refreshes");
+
+#define CPU_CALL_D0(name) \
+    static inline ULONG name(ULONG value) \
+    { \
+        register ULONG d0 __asm__("d0") = value; \
+        __asm__ volatile("jsr _" #name : "+d"(d0) : \
+                         : "d1", "a0", "a1", "cc", "memory"); \
+        return d0; \
+    }
+CPU_CALL_D0(SetCPUReg)
+CPU_CALL_D0(GetMMU)
+/* Read TC only: -1 unknown/unsupported, 0 disabled, 1 enabled. */
+CPU_CALL_D0(GetMMUTranslation)
+#undef CPU_CALL_D0
+
+static inline ULONG SetCacheBits(ULONG value, ULONG mask)
+{
+    register ULONG d0 __asm__("d0");
+    register ULONG d1 __asm__("d1") = value;
+    register ULONG d2 __asm__("d2") = mask;
+    __asm__ volatile("jsr _SetCacheBits" : "=d"(d0), "+d"(d1), "+d"(d2) :
+                     : "a0", "a1", "cc", "memory");
+    return d0;
+}
+
+/* The result stays in fp0; every caller only times the loop. */
+static inline void DoFlops(ULONG loops, ULONG fpuType)
+{
+    register ULONG d0 __asm__("d0") = loops;
+    register ULONG d1 __asm__("d1") = fpuType;
+    __asm__ volatile("jsr _DoFlops" : "+d"(d0), "+d"(d1) :
+                     : "a0", "a1", "cc", "memory");
+}
+#endif
 
 #endif /* CPU_H */

@@ -1,5 +1,6 @@
 *.o
 /build/
+/famios/build/
 attic/
 catalogs/build/
 downloads/

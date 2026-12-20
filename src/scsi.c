@@ -557,6 +557,7 @@ void format_size_mb(ULONG size_mb, char *buffer, ULONG bufsize)
     }
 }
 
+#ifndef XSYSINFO_FAMIOS /* classic interface */
 static void draw_scsi_field(WORD x, WORD y, const char *text, WORD max_x)
 {
     draw_text_clipped(x, y, text, max_x - x);
@@ -680,3 +681,4 @@ void scsi_view_handle_button(ButtonID id)
         switch_to_view(VIEW_DRIVES);
     }
 }
+#endif /* !XSYSINFO_FAMIOS */

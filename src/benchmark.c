@@ -318,7 +318,8 @@ static const char *eclock_interval_reason(const struct EClockVal *start,
 }
 
 /* These delimit the actual timed instructions, including a page crossing. */
-extern const UBYTE frequency_cpu_loop[], frequency_cpu_loop_end[];
+extern const UBYTE frequency_cpu_loop[] __asm__("_frequency_cpu_loop");
+extern const UBYTE frequency_cpu_loop_end[] __asm__("_frequency_cpu_loop_end");
 
 /* Bitplane and sprite DMA, whose share of the chip bus depends on the
  * screen in front. Timings that depend on that bus switch them off. */
